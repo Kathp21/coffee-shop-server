@@ -79,4 +79,11 @@ export async function up(knex: Knex): Promise<void> {
 
 
 export async function down(knex: Knex): Promise<void> {
+    await knex.schema.dropTable('options')
+    await knex.schema.dropTable('option_groups')
+    await knex.schema.dropTable('products')
+    await knex.schema.dropTable('categories')
+    await knex.schema.dropTable('users')
+    await knex.raw(`DROP TYPE option_group_type`)
+    await knex.raw(`DROP TYPE user_role`)
 }
